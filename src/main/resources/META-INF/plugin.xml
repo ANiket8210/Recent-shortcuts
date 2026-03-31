@@ -1,0 +1,49 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
+    <id>com.example.recent_shortcuts</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Recent Shortcuts</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        Shows recently used keyboard shortcuts in the IDE.<br>
+        Click the keyboard icon in the toolbar to see a list of shortcuts you've used recently.<br>
+        <em>Great for learning and remembering keyboard shortcuts!</em>
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.MyMessageBundle</resource-bundle>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Application-level service for tracking shortcuts -->
+        <applicationService serviceImplementation="com.example.recent_shortcuts.RecentShortcutsService"/>
+    </extensions>
+
+    <actions>
+        <!-- Action to show recent shortcuts popup -->
+        <action id="RecentShortcuts.ShowPopup"
+                class="com.example.recent_shortcuts.ShowRecentShortcutsAction"
+                text="Recent Shortcuts"
+                description="Show recently used keyboard shortcuts"
+                icon="/icons/recentShortcuts.svg">
+            <!-- Add to main toolbar -->
+            <add-to-group group-id="MainToolbarRight" anchor="first"/>
+            <!-- Also add to Tools menu -->
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <!-- Keyboard shortcut to open the popup -->
+            <keyboard-shortcut keymap="$default" first-keystroke="alt shift K"/>
+        </action>
+    </actions>
+</idea-plugin>
